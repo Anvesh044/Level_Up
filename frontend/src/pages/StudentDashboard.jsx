@@ -168,7 +168,7 @@ const StudentDashboard = () => {
     <div style={styles.page}>
       {/* ---------------- TOP BAR ---------------- */}
       <div style={styles.topBar}>
-        <h2 style={styles.logo}>LEVELUP</h2>
+        <h2 style={styles.logo}>LEVELUP!</h2>
 
         <div style={{ position: "relative" }}>
           <div
@@ -224,7 +224,7 @@ const StudentDashboard = () => {
         </div>
 
         <p style={styles.motivation}>
-          Consistency beats intensity. Show up today 💪
+          Consistency beats intensity. Show up today!
         </p>
       </div>
 

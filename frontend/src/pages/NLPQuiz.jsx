@@ -18,7 +18,7 @@ const TriviaQuiz = () => {
   // QUIZ STATE
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [options, setOptions] = useState([]); // ✅ NEW
+  const [options, setOptions] = useState([]);
   const [selected, setSelected] = useState(null);
   const [score, setScore] = useState(0);
   const [answers, setAnswers] = useState([]);
@@ -32,7 +32,7 @@ const TriviaQuiz = () => {
   const [quizEnded, setQuizEnded] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
-  // ⏳ TIMER EFFECT
+  /* ================= TIMER ================= */
   useEffect(() => {
     if (!quizStarted || quizEnded || !questions.length) return;
 
@@ -50,7 +50,7 @@ const TriviaQuiz = () => {
     return () => clearInterval(timer);
   }, [quizStarted, quizEnded, currentIndex]);
 
-  // 🔁 GENERATE OPTIONS ON QUESTION CHANGE (ONLY ONCE)
+  /* ================= OPTIONS (STABLE) ================= */
   useEffect(() => {
     if (!questions.length) return;
 
@@ -59,10 +59,10 @@ const TriviaQuiz = () => {
       () => Math.random() - 0.5
     );
 
-    setOptions(shuffled); // ✅ STABLE OPTIONS
+    setOptions(shuffled);
   }, [currentIndex, questions]);
 
-  // FETCH QUESTIONS
+  /* ================= FETCH ================= */
   const startQuiz = async () => {
     setQuizStarted(false);
     setQuizEnded(false);
@@ -90,7 +90,7 @@ const TriviaQuiz = () => {
     setQuizStarted(true);
   };
 
-  // HANDLE ANSWER
+  /* ================= ANSWER ================= */
   const handleAnswer = (option) => {
     if (disabled) return;
 
@@ -105,12 +105,7 @@ const TriviaQuiz = () => {
 
     setAnswers((prev) => [
       ...prev,
-      {
-        question: q.question,
-        selected: option,
-        correct,
-        isCorrect,
-      },
+      { question: q.question, selected: option, correct, isCorrect },
     ]);
 
     setTimeout(() => {
@@ -122,90 +117,82 @@ const TriviaQuiz = () => {
       } else {
         setQuizEnded(true);
       }
-    }, 1000);
+    }, 900);
   };
 
-  // ---------------- UI ----------------
-
+  /* ================= START SCREEN ================= */
   if (!quizStarted) {
     return (
       <div style={styles.page}>
-        <h1>🧠 Trivia Quiz</h1>
+        <div style={styles.card}>
+          <h1>🧠 Trivia Quiz</h1>
 
-        <label>
-          Number of Questions:
-          <input
-            type="number"
-            min="1"
-            max="20"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-        </label>
+          <div style={styles.formRow}>
+            <label>Questions</label>
+            <input type="number" min="1" max="20" value={amount}
+              onChange={(e) => setAmount(e.target.value)} />
+          </div>
 
-        <label>
-          Topic:
-          <select onChange={(e) => setCategory(Number(e.target.value))}>
-            {Object.entries(CATEGORY_MAP).map(([name, id]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+          <div style={styles.formRow}>
+            <label>Topic</label>
+            <select onChange={(e) => setCategory(Number(e.target.value))}>
+              {Object.entries(CATEGORY_MAP).map(([name, id]) => (
+                <option key={id} value={id}>{name}</option>
+              ))}
+            </select>
+          </div>
 
-        <label>
-          Difficulty:
-          <select onChange={(e) => setDifficulty(e.target.value)}>
-            <option value="">Any</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </label>
+          <div style={styles.formRow}>
+            <label>Difficulty</label>
+            <select onChange={(e) => setDifficulty(e.target.value)}>
+              <option value="">Any</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
 
-        <button onClick={startQuiz}>Generate Quiz 🚀</button>
+          <button style={styles.startBtn} onClick={startQuiz}>
+            🚀 Start Quiz
+          </button>
+        </div>
       </div>
     );
   }
 
+  /* ================= RESULT ================= */
   if (quizEnded) {
     return (
       <div style={styles.page}>
-        <h1>📊 Quiz Summary</h1>
-        <p>
-          ✅ Correct: {score} / {questions.length}
-        </p>
-        <p>⏱️ Total Time Taken: {totalTime}s</p>
+        <div style={styles.card}>
+          <h1>📊 Quiz Summary</h1>
+          <p>Score: <strong>{score}</strong> / {questions.length}</p>
+          <p>⏱ Time Taken: {totalTime}s</p>
 
-        <hr />
+          <hr />
 
-        {answers.map((a, i) => (
-          <div key={i} style={styles.resultCard}>
-            <p dangerouslySetInnerHTML={{ __html: a.question }} />
-            <p>
-              Your Answer:{" "}
-              <span style={{ color: a.isCorrect ? "lime" : "red" }}>
-                {a.selected || "No Answer"}
-              </span>
-            </p>
-            {!a.isCorrect && (
-              <p style={{ color: "cyan" }}>Correct Answer: {a.correct}</p>
-            )}
-          </div>
-        ))}
+          {answers.map((a, i) => (
+            <div key={i} style={styles.resultCard}>
+              <p dangerouslySetInnerHTML={{ __html: a.question }} />
+              <p>
+                Your Answer:{" "}
+                <span style={{ color: a.isCorrect ? "#22c55e" : "#ef4444" }}>
+                  {a.selected || "No Answer"}
+                </span>
+              </p>
+              {!a.isCorrect && (
+                <p style={{ color: "#38bdf8" }}>
+                  Correct: {a.correct}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
-  if (!questions.length) {
-    return (
-      <div style={styles.page}>
-        <h2>Loading questions...</h2>
-      </div>
-    );
-  }
-
+  /* ================= QUESTION ================= */
   const currentQ = questions[currentIndex];
   const radius = 45;
   const circumference = 2 * Math.PI * radius;
@@ -213,79 +200,106 @@ const TriviaQuiz = () => {
 
   return (
     <div style={styles.page}>
-      <h2>
-        Question {currentIndex + 1} / {questions.length}
-      </h2>
+      <div style={styles.card}>
+        <h2>
+          Question {currentIndex + 1} / {questions.length}
+        </h2>
 
-      {/* ⏳ TIMER */}
-      <svg width="120" height="120">
-        <circle cx="60" cy="60" r={radius} stroke="#555" strokeWidth="8" fill="none" />
-        <circle
-          cx="60"
-          cy="60"
-          r={radius}
-          stroke="#00ffcc"
-          strokeWidth="8"
-          fill="none"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference - progress}
-          strokeLinecap="round"
-        />
-        <text x="50%" y="54%" textAnchor="middle" fill="#fff" fontSize="20">
-          {timeLeft}
-        </text>
-      </svg>
+        {/* TIMER */}
+        <svg width="120" height="120">
+          <circle cx="60" cy="60" r={radius} stroke="#334155" strokeWidth="8" fill="none" />
+          <circle
+            cx="60" cy="60" r={radius}
+            stroke="#22c55e" strokeWidth="8"
+            fill="none"
+            strokeDasharray={circumference}
+            strokeDashoffset={circumference - progress}
+            strokeLinecap="round"
+          />
+          <text x="50%" y="54%" textAnchor="middle" fill="#fff" fontSize="20">
+            {timeLeft}
+          </text>
+        </svg>
 
-      <h3 dangerouslySetInnerHTML={{ __html: currentQ.question }} />
+        <h3 dangerouslySetInnerHTML={{ __html: currentQ.question }} />
 
-      {options.map((opt) => (
-        <button
-          key={opt} // ✅ STABLE KEY
-          disabled={disabled}
-          onClick={() => handleAnswer(opt)}
-          style={{
-            ...styles.optionBtn,
-            background:
-              selected === opt
-                ? opt === currentQ.correct_answer
-                  ? "green"
-                  : "red"
-                : "",
-            opacity: disabled && selected !== opt ? 0.6 : 1,
-          }}
-        >
-          <span dangerouslySetInnerHTML={{ __html: opt }} />
-        </button>
-      ))}
+        {options.map((opt) => (
+          <button
+            key={opt}
+            disabled={disabled}
+            onClick={() => handleAnswer(opt)}
+            style={{
+              ...styles.optionBtn,
+              background:
+                selected === opt
+                  ? opt === currentQ.correct_answer
+                    ? "#22c55e"
+                    : "#ef4444"
+                  : "#1e293b",
+            }}
+          >
+            <span dangerouslySetInnerHTML={{ __html: opt }} />
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
 
-// ---------------- STYLES ----------------
+/* ================= STYLES ================= */
 
 const styles = {
   page: {
     minHeight: "100vh",
-    background: "linear-gradient(135deg, #1d2671, #c33764)",
+    background: "radial-gradient(circle at top,#1e293b,#020617)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: "30px",
     color: "#fff",
+  },
+  card: {
+    width: "100%",
+    maxWidth: "700px",
+    background: "rgba(255,255,255,0.08)",
+    backdropFilter: "blur(10px)",
+    borderRadius: "20px",
     padding: "30px",
     textAlign: "center",
   },
+  formRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "14px",
+    gap: "10px",
+  },
+  startBtn: {
+    marginTop: "20px",
+    padding: "14px",
+    width: "100%",
+    borderRadius: "14px",
+    fontSize: "18px",
+    fontWeight: "bold",
+    border: "none",
+    background: "#22c55e",
+    cursor: "pointer",
+  },
   optionBtn: {
     display: "block",
-    margin: "10px auto",
-    padding: "12px",
-    width: "80%",
-    borderRadius: "12px",
+    width: "100%",
+    margin: "10px 0",
+    padding: "14px",
+    borderRadius: "14px",
     border: "none",
+    color: "#fff",
+    fontSize: "16px",
     cursor: "pointer",
-    fontSize: "1rem",
   },
   resultCard: {
-    background: "rgba(255,255,255,0.15)",
-    padding: "15px",
+    background: "rgba(255,255,255,0.1)",
+    padding: "14px",
     borderRadius: "12px",
-    marginBottom: "15px",
+    marginBottom: "12px",
   },
 };
 

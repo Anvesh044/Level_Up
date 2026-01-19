@@ -4,7 +4,7 @@
     "steps": [
       {
         "text": "It is raining outside and you need to go to school.",
-        "image": "/assets/rain.png",
+        "image": "../images/rain1.png",
         "positive": "Take an umbrella and go carefully.",
         "negative": "Run outside without protection.",
         "negativeFeedback": "Running in the rain without protection can make you sick. Being prepared keeps you healthy and safe.",
@@ -12,7 +12,7 @@
       },
       {
         "text": "You see a classmate struggling with books.",
-        "image": "/assets/help.png",
+        "image": "/images/helping.png",
         "positive": "Help your classmate.",
         "negative": "Ignore and walk away.",
         "negativeFeedback": "Ignoring someone in need can make them feel sad. Helping others builds kindness and friendship.",
@@ -27,7 +27,7 @@
     "steps": [
       {
         "text": "You find a wallet in the playground.",
-        "image": "/assets/wallet.png",
+        "image": "/images/wallet.png",
         "positive": "Give it to a teacher.",
         "negative": "Keep it with you.",
         "negativeFeedback": "Keeping something that does not belong to you is dishonest. Returning it shows honesty and respect.",
@@ -35,7 +35,7 @@
       },
       {
         "text": "Your friend asks you to copy homework.",
-        "image": "/assets/homework.png",
+        "image": "/images/homework.png",
         "positive": "Say no and explain why.",
         "negative": "Share your homework.",
         "negativeFeedback": "Copying homework is unfair and stops real learning. Everyone should do their own work.",
@@ -50,7 +50,7 @@
     "steps": [
       {
         "text": "Someone makes fun of you in class.",
-        "image": "/assets/respect.png",
+        "image": "/images/respect.png",
         "positive": "Stay calm and inform a teacher.",
         "negative": "Shout back angrily.",
         "negativeFeedback": "Shouting back can make the situation worse. Staying calm shows strength and self-respect.",
