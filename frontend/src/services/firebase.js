@@ -8,13 +8,14 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 // Firebase configuration
+// Firebase configuration (SAFE)
 const firebaseConfig = {
-  apiKey: "AIzaSyAd0zhc08qQzpbGbdGiIq076qmeC5yWfmE",
-  authDomain: "level-up-auth-b2523.firebaseapp.com",
-  projectId: "level-up-auth-b2523",
-  storageBucket: "level-up-auth-b2523.appspot.com",
-  messagingSenderId: "335363392025",
-  appId: "1:335363392025:web:80f0093c2357902891a088"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 // Initialize Firebase app
